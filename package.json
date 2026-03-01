@@ -11,7 +11,7 @@
     "fbtee:all": "pnpm fbtee collect && pnpm fbtee translate",
     "format": "oxfmt --write .",
     "format-graphql": "./scripts/format-graphql-schema.tsx",
-    "ios": "expo run:ios --device 'iPhone 17 Pro'",
+    "ios": "expo run:ios --device 'iPhone 16 Pro'",
     "lint": "oxlint .",
     "lint:format": "oxfmt --check .",
     "prebuild": "expo prebuild",
