@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "NKZW App",
-    "slug": "nkzw-app",
+    "name": "GoutSafe",
+    "slug": "goutsafe",
     "version": "1.0.0",
-    "scheme": "nkzw-app",
+    "scheme": "goutsafe",
     "web": {
       "bundler": "metro",
       "output": "static",
@@ -19,7 +19,8 @@
       ],
       "expo-localization",
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-sqlite"
     ],
     "experiments": {
       "reactCanary": true,
@@ -32,16 +33,16 @@
     },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0c0f14"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.nkzw.www",
+      "bundleIdentifier": "app.goutsafe.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -49,9 +50,9 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0c0f14"
       },
-      "package": "app.nkzw.www",
+      "package": "app.goutsafe.app",
       "predictiveBackGestureEnabled": true
     },
     "newArchEnabled": true,

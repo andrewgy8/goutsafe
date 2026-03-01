@@ -2,10 +2,12 @@ import '../../global.css';
 import { VStack } from '@nkzw/stack';
 import { getLocales } from 'expo-localization';
 import { Slot } from 'expo-router';
+import { SQLiteProvider } from 'expo-sqlite';
 import { createLocaleContext } from 'fbtee';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import ja_JP from '../translations/ja_JP.json' with { type: 'json' };
-import { ViewerContext } from '../user/useViewerContext.tsx';
+import ja_JP from '../../translations/ja_JP.json' with { type: 'json' };
+import { seedDatabase } from '../db/seed.ts';
+import { AppStoreContext } from '../store/app-store.ts';
 
 export const unstable_settings = {
   initialRouteName: '(app)',
@@ -19,7 +21,7 @@ const LocaleContext = createLocaleContext({
   clientLocales: getLocales().map(({ languageTag }) => languageTag),
   loadLocale: async (locale: string) => {
     if (locale === 'ja_JP') {
-      return ja_JP.ja_JP;
+      return ja_JP.translations;
     }
     return {};
   },
@@ -28,13 +30,15 @@ const LocaleContext = createLocaleContext({
 export default function RootLayout() {
   return (
     <LocaleContext>
-      <ViewerContext>
-        <GestureHandlerRootView>
-          <VStack className="!basis-full" flex1>
-            <Slot />
-          </VStack>
-        </GestureHandlerRootView>
-      </ViewerContext>
+      <SQLiteProvider databaseName="goutsafe.db" onInit={seedDatabase}>
+        <AppStoreContext>
+          <GestureHandlerRootView>
+            <VStack className="!basis-full" flex1>
+              <Slot />
+            </VStack>
+          </GestureHandlerRootView>
+        </AppStoreContext>
+      </SQLiteProvider>
     </LocaleContext>
   );
 }

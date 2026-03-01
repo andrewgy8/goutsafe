@@ -1,5 +1,5 @@
 {
-  "name": "nkzw-app",
+  "name": "goutsafe",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -23,6 +23,8 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/fraunces": "^0.4.1",
     "@expo/vector-icons": "^15.0.3",
     "@gorhom/bottom-sheet": "^5.2.8",
     "@legendapp/list": "^2.0.19",
@@ -40,6 +42,7 @@
     "expo-linking": "~8.0.11",
     "expo-localization": "^17.0.8",
     "expo-router": "6.0.22",
+    "expo-sqlite": "~16.0.10",
     "expo-system-ui": "~6.0.9",
     "expo-web-browser": "~15.0.10",
     "fbtee": "^1.7.2",
@@ -64,6 +67,7 @@
     "@nkzw/eslint-plugin-fbtee": "^1.7.1",
     "@nkzw/oxlint-config": "^1.0.1",
     "@react-native/metro-babel-transformer": "^0.81.1",
+    "@tailwindcss/postcss": "^4.2.1",
     "@types/react": "^19.2.9",
     "@typescript/native-preview": "7.0.0-dev.20260122.4",
     "@vitejs/plugin-react": "^5.1.2",

@@ -26,7 +26,7 @@ module.exports = withUniwindConfig(
     ]),
     resolver: {
       ...config.resolver,
-      assetExts: config.resolver.assetExts.filter((ext) => ext !== 'svg'),
+      assetExts: [...config.resolver.assetExts.filter((ext) => ext !== 'svg'), 'wasm'],
       sourceExts: [...config.resolver.sourceExts, 'svg'],
     },
     transformer: {

@@ -4,19 +4,19 @@
 @layer theme {
   :root {
     @variant dark {
-      --color-background: #111;
-      --color-foreground: #fff;
-      --color-muted: #ededed;
-      --color-border: #ededed;
-      --color-accent: #7e22ce;
+      --color-background: #0c0f14;
+      --color-foreground: #e8e6e1;
+      --color-muted: #6b6660;
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-accent: #22c55e;
     }
 
     @variant light {
-      --color-background: #fff;
-      --color-foreground: #111;
-      --color-muted: #ededed;
-      --color-border: #ededed;
-      --color-accent: #7e22ce;
+      --color-background: #0c0f14;
+      --color-foreground: #e8e6e1;
+      --color-muted: #6b6660;
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-accent: #22c55e;
     }
   }
 }

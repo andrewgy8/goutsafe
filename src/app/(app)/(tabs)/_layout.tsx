@@ -1,61 +1,55 @@
-import _AntDesign from '@expo/vector-icons/AntDesign.js';
 import { type IconProps } from '@expo/vector-icons/build/createIconSet.js';
+import _Ionicons from '@expo/vector-icons/Ionicons.js';
 import { Tabs } from 'expo-router';
-import { fbs, useLocaleContext } from 'fbtee';
-import { FC, useTransition } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { FC } from 'react';
 import colors from '../../../ui/colors.ts';
 
-// Types in `@expo/vector-icons` do not currently work correctly in `"type": "module"` packages.
-const AntDesign = _AntDesign as unknown as FC<IconProps<string>>;
+const Ionicons = _Ionicons as unknown as FC<IconProps<string>>;
 
 export default function TabLayout() {
-  const [, startTransition] = useTransition();
-  const { locale, setLocale } = useLocaleContext();
-
   return (
     <Tabs
       screenOptions={{
+        headerStyle: {
+          backgroundColor: colors.background,
+        },
+        headerTintColor: colors.text,
         sceneStyle: {
           backgroundColor: colors.background,
         },
         tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.muted,
+        tabBarStyle: {
+          backgroundColor: colors.background,
+          borderTopColor: colors.border,
+        },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          headerRight: () => (
-            <Pressable
-              className="mr-2 rounded px-4 py-0"
-              onPress={() =>
-                startTransition(() => setLocale(locale === 'ja_JP' ? 'en_US' : 'ja_JP'))
-              }
-            >
-              {({ pressed }) => (
-                <View
-                  style={{
-                    opacity: pressed ? 0.5 : 1,
-                  }}
-                >
-                  <Text>{locale.split('_')[0]}</Text>
-                </View>
-              )}
-            </Pressable>
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <Ionicons color={color} name="search" size={size} />
           ),
-          tabBarIcon: ({ focused }: { focused: boolean }) => (
-            <AntDesign color={focused ? colors.accent : colors.text} name="ie" size={24} />
-          ),
-          title: String(fbs('Home', 'Home tab title')),
+          title: 'Search',
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="browse"
         options={{
-          tabBarIcon: ({ focused }: { focused: boolean }) => (
-            <AntDesign color={focused ? colors.accent : colors.text} name="printer" size={24} />
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <Ionicons color={color} name="grid" size={size} />
           ),
-          title: String(fbs('Two', 'Two tab title')),
+          title: 'Browse',
+        }}
+      />
+      <Tabs.Screen
+        name="recipe"
+        options={{
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <Ionicons color={color} name="link" size={size} />
+          ),
+          title: 'Recipe',
         }}
       />
     </Tabs>
